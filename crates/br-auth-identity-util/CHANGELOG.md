@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 0.4.0 - 2026-12-09
+
+### Changed
+
+- Moved `br-util-nats-fabric` and `br-core-kernel` to the per-crate tags `br-util-nats-fabric/v0.1.0` and `br-core-kernel/v0.1.0`, `br-test-harness` to `br-test-harness/v0.2.0`, and followed `br-auth-contract` to 0.4.0. Breaking for consumers: `BearerPublisher::open` takes a `&br_util_nats_fabric::Fabric`. No behaviour change.
+
 ## 0.3.0 - 2026-09-08
 
 ### Changed

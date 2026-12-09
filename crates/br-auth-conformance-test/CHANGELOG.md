@@ -4,6 +4,12 @@ All notable changes to `br-auth-conformance-test` are documented here. The forma
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this crate keeps
 its own version line (independent of `br-auth-contract`).
 
+## 0.2.0 - 2026-12-09
+
+### Changed
+
+- Moved `br-core-kernel` and `br-util-nats-fabric` to the per-crate tags `br-core-kernel/v0.1.0` and `br-util-nats-fabric/v0.1.0`, `br-test-harness` to `br-test-harness/v0.2.0`, and followed `br-auth-contract` to 0.4.0. Minor bump (0.x breaking): the public surface names `br-auth-contract` types, whose shared types changed identity. The Go anchor test is unchanged.
+
 ## 0.1.2 - 2026-09-08
 
 ### Changed

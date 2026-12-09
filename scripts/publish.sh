@@ -109,7 +109,7 @@ ensure_main
 # Step 1: in publish mode, verify the tag exists and is not already on GHCR
 # ---------------------------------------------------------------------------
 if [ "$MODE" = "publish" ]; then
-    if ! git tag -l "$TAG" | grep -q .; then
+    if [ -z "$(git tag -l "$TAG")" ]; then
         error "Tag '$TAG' does not exist. Create it with: git tag $TAG && git push origin $TAG"
     fi
 

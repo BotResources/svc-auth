@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 0.4.0 - 2026-12-09
+
+### Changed
+
+- Moved `br-core-auth` and `br-core-kernel` from the unified `br-rust-common` tag `v1.3.0` to the per-crate tags `br-core-auth/v0.1.0` and `br-core-kernel/v0.1.0`. Breaking for consumers: `BearerEntry.actor` is a `br_core_kernel::Actor`, so a consumer must pin the same per-crate tag, or Cargo builds two copies of the type. The bearer wire (sealed envelope, KV key, AEAD scheme, payload shape) is byte-unchanged.
+
 ## 0.3.0 - 2026-09-08
 
 ### Changed
