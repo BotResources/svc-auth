@@ -7,7 +7,7 @@ of per-project identity services **publish** bearer credentials into its contrac
 (an N→1 fan). This crate is that publisher half: it seals a `BearerEntry` through
 the frozen [`br-auth-contract`](../br-auth-contract) wire and writes it to the
 shared `PUBLISHED_LANGUAGE` KV bucket through the **real**
-[`br-util-nats-fabric`](https://github.com/BotResources/br-rust-common) publisher.
+[`br-util-nats-fabric`](https://github.com/BotResources/br-rust-common/tree/br-util-nats-fabric/v0.1.0) publisher.
 `svc-auth` reads the same keys via `br-auth-contract::open`.
 
 There is **no raw `async-nats`** here: all NATS access goes through the fabric's
