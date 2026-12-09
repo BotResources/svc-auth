@@ -11,6 +11,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 ### Changed
 
 - Dependency-only patch: the five `br-rust-common` crates (`br-core-auth`, `br-core-kernel`, `br-util-axum-readiness`, `br-util-nats-fabric`, `br-util-observability`) move from the unified tag `v1.3.0` to the per-crate tags `{crate}/v0.1.0`, and `br-test-harness` from `v1.2.0` to `br-test-harness/v0.2.0`. Workspace crates: `br-auth-contract` 0.4.0, `br-auth-identity-util` 0.4.0, `br-auth-conformance-test` 0.2.0. No code change; the bearer wire is unchanged.
+- Lockfile: `serde_json` 1.0.157, `url` 2.5.9, `anyhow` 1.0.105, `rustix` 1.1.6, `pin-project-lite` 0.2.19 (RustSec fixes). `scripts/publish.sh` SC2337 fixed.
+- Waived RUSTSEC-2026-0620 (`curve25519-dalek` 4.1.3, AVX-512 backend only, not built here) in `deny.toml` and the `cargo audit` step: the fix 5.1.0 is not reachable through `br-util-nats-fabric` -> async-nats -> nkeys -> ed25519-dalek 2.2. Retire when a fixed version is reachable; review by 2027-02-17.
 
 ## 1.0.6 - 2026-10-11
 

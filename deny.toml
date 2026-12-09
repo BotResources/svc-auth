@@ -20,6 +20,14 @@ ignore = [
     # tracked across every Rust repo in the epic
     # https://github.com/BotResources/botresources.ai-claude-workspace/issues/341
     # Review by 2027-02-17.
+    # Why: curve25519-dalek 4.1.3 is pulled by br-util-nats-fabric -> async-nats
+    # 0.48 -> nkeys 0.4.5 -> ed25519-dalek 2.2, which requires ^4; the fix is
+    # 5.1.0, not reachable from this repo. The advisory covers the AVX-512
+    # backend only, which needs the `curve25519_dalek_backend="simd"` cfg and a
+    # nightly compiler; this build sets neither. Waived by ID, mirrored in
+    # ci.yml's `cargo audit`. Retire once a fixed version is reachable.
+    # Review by 2027-02-17.
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.x AVX-512 backend only, not built; fix 5.1.0 not reachable via async-nats/nkeys; review by 2027-02-17" },
     { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, every version affected, no fixed release; move to jiff; review by 2027-02-17" },
 ]
 
