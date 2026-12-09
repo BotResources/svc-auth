@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## 1.0.7 - 2026-12-09
+
+### Changed
+
+- Dependency-only patch: the five `br-rust-common` crates (`br-core-auth`, `br-core-kernel`, `br-util-axum-readiness`, `br-util-nats-fabric`, `br-util-observability`) move from the unified tag `v1.3.0` to the per-crate tags `{crate}/v0.1.0`, and `br-test-harness` from `v1.2.0` to `br-test-harness/v0.2.0`. Workspace crates: `br-auth-contract` 0.4.0, `br-auth-identity-util` 0.4.0, `br-auth-conformance-test` 0.2.0. No code change; the bearer wire is unchanged.
+
 ## 1.0.6 - 2026-10-11
 
 ### Security
